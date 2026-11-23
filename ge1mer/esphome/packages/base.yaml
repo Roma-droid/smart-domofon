@@ -1,12 +1,10 @@
-esphome:
   name: $mdns_name
   build_path: $build_path
   comment: "espdomofon.ru"
   project:
     name: "espdomofon.ru"
     version: "1.6.2"
-  platformio_options:
-    build_flags: -DBEARSSL_SSL_BASIC -DMMU_IRAM_SIZE=0xC000 -DMMU_ICACHE_SIZE=0x4000 -DMMU_IRAM_HEAP
+  build_flags: -DBEARSSL_SSL_BASIC -DMMU_IRAM_SIZE=0xC000 -DMMU_ICACHE_SIZE=0x4000 -DMMU_IRAM_HEAP -DPIO_FRAMEWORK_ARDUINO_MMU_CUSTOM
   on_boot:
     priority: 600
     then:
@@ -81,3 +79,4 @@ packages:
   light: !include light.yaml
   sensor: !include sensor.yaml
   binary_sensor: !include binary_sensor.yaml
+
