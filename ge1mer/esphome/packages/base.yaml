@@ -1,3 +1,4 @@
+  esphome:
   name: $mdns_name
   build_path: $build_path
   comment: "espdomofon.ru"
