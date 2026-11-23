@@ -1,4 +1,4 @@
-  esphome:
+esphome:
   name: $mdns_name
   build_path: $build_path
   comment: "espdomofon.ru"
@@ -80,4 +80,3 @@ packages:
   light: !include light.yaml
   sensor: !include sensor.yaml
   binary_sensor: !include binary_sensor.yaml
-
