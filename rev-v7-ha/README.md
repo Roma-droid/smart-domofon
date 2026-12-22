@@ -6,7 +6,8 @@ ESPHome configuration starter for the SmartIntercom rev v7 WiFi / ESP8266 board,
 
 ## Features
 
-- Wi-Fi provisioning in a browser via ESPHome Captive Portal
+- Wi-Fi credentials are configured directly in `domofon.yaml`
+- No browser-based Wi-Fi setup / ESPHome Captive Portal
 - ESPHome native API connection to Home Assistant (automatic discovery)
 - OTA updates after initial USB flash
 - Keeps the upstream board's call detection, button, relay and intercom logic
@@ -17,13 +18,16 @@ ESPHome configuration starter for the SmartIntercom rev v7 WiFi / ESP8266 board,
 
 ## Build and flash
 
-1. Install ESPHome (Home Assistant add-on or ESPHome CLI).
-2. Copy `domofon.yaml` into your ESPHome configuration directory.
+1. Open `domofon.yaml`.
+2. Replace `YOUR_WIFI_SSID` and `YOUR_WIFI_PASSWORD` with your home Wi-Fi network name and password.
 3. Replace `CHANGE_THIS_OTA_PASSWORD` with a unique OTA password.
-4. Validate/compile the YAML in ESPHome.
-5. Flash the first build by USB using the correct ESP8266 serial adapter and board settings.
-6. Power on. If it has no saved Wi-Fi, join `SmartIntercom-Setup` (password `1234567890`), then open the captive portal or `http://192.168.4.1` and select your home Wi-Fi.
-7. Once the board joins the LAN, add it in Home Assistant under **Settings → Devices & services → ESPHome** if it is not discovered automatically.
+4. Install ESPHome (Home Assistant add-on or ESPHome CLI).
+5. Validate/compile the YAML in ESPHome.
+6. Flash the first build by USB using the correct ESP8266 serial adapter and board settings.
+7. After boot, the device should connect to the Wi-Fi network configured in the YAML.
+8. Add it in Home Assistant under **Settings → Devices & services → ESPHome** if it is not discovered automatically.
+
+The upstream base package still defines a fallback recovery access point. It does not include the Captive Portal component and therefore does not provide a web page for Wi-Fi configuration.
 
 ## VIZIT wiring notes
 
