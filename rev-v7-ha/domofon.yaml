@@ -7,12 +7,16 @@ substitutions:
   mdns_name: "smartintercom-vizit"
   build_path: "smartintercom-vizit/"
 
+  # Enter your home Wi-Fi credentials here before compiling.
+  wifi_ssid: "YOUR_WIFI_SSID"
+  wifi_password: "YOUR_WIFI_PASSWORD"
+
   # Keep the board's relay polarity from the known working installation.
-  # Existing user setup used true; change only if testing confirms it is needed.
   phone_relay_inverted: "true"
 
-  # Wi-Fi is provisioned through ESPHome Captive Portal on first boot.
-  ap_ssid: "SmartIntercom-Setup"
+  # Fallback access point inherited from the upstream base package.
+  # It does NOT provide a browser-based Wi-Fi setup page.
+  ap_ssid: "SmartIntercom-Recovery"
   ap_password: "1234567890"
 
   # ESPHome native API to Home Assistant
@@ -27,7 +31,6 @@ packages:
   # Use the board support and logic maintained by the upstream project.
   base: github://Anonym-tsk/smart-domofon/ge1mer/esphome/packages/base.yaml@master
   api: github://Anonym-tsk/smart-domofon/ge1mer/esphome/packages/api.yaml@master
-  captive_portal: github://Anonym-tsk/smart-domofon/ge1mer/esphome/packages/captive_portal.yaml@master
 
-# ESPHome captive portal provides browser-based Wi-Fi setup.
-# HA discovers the device via ESPHome native API after it joins the LAN.
+# Wi-Fi connects only with the credentials configured above.
+# The ESPHome Captive Portal package is intentionally not included.
