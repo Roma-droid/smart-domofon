@@ -1,0 +1,33 @@
+# SmartIntercom rev v7 WiFi (ESP8266) — Home Assistant
+# ESPHome configuration template based on the upstream SmartIntercom project.
+# Build with ESPHome; this YAML is source, not a precompiled .bin image.
+
+substitutions:
+  board_name: "SmartIntercom VIZIT"
+  mdns_name: "smartintercom-vizit"
+  build_path: "smartintercom-vizit/"
+
+  # Keep the board's relay polarity from the known working installation.
+  # Existing user setup used true; change only if testing confirms it is needed.
+  phone_relay_inverted: "true"
+
+  # Wi-Fi is provisioned through ESPHome Captive Portal on first boot.
+  ap_ssid: "SmartIntercom-Setup"
+  ap_password: "1234567890"
+
+  # ESPHome native API to Home Assistant
+  ota_password: "CHANGE_THIS_OTA_PASSWORD"
+
+  call_start_detect_delay: 100ms
+  call_end_detect_delay: 4000ms
+  short_click_time_from: 50ms
+  short_click_time_to: 1000ms
+
+packages:
+  # Use the board support and logic maintained by the upstream project.
+  base: github://Anonym-tsk/smart-domofon/ge1mer/esphome/packages/base.yaml@master
+  api: github://Anonym-tsk/smart-domofon/ge1mer/esphome/packages/api.yaml@master
+  captive_portal: github://Anonym-tsk/smart-domofon/ge1mer/esphome/packages/captive_portal.yaml@master
+
+# ESPHome captive portal provides browser-based Wi-Fi setup.
+# HA discovers the device via ESPHome native API after it joins the LAN.
